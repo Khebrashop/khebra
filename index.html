@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خبرة | KHEBRA - الروابط وحسابات الدفع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --primary: #d97706;
+      --primary-light: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .container { width: 100%; max-width: 460px; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .logo-circle {
+      width: 84px; height: 84px; margin: 0 auto 12px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 800; color: #0f172a;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .section-title {
+      font-size: 15px; font-weight: 700; color: var(--primary-light);
+      margin: 22px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .link-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      padding: 14px 16px; border-radius: 14px; margin-bottom: 10px;
+      font-weight: 700; font-size: 15px; transition: 0.2s;
+    }
+    .link-btn:hover { background: var(--card-hover); border-color: var(--primary-light); transform: translateY(-1px); }
+    .pay-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .pay-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .pay-name { font-weight: 700; font-size: 15px; color: #fff; }
+    .pay-holder { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .pay-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #0f172a; border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; gap: 8px;
+    }
+    .pay-number {
+      font-family: monospace; font-size: 15px; font-weight: 700;
+      color: var(--primary-light); direction: ltr; overflow-x: auto;
+    }
+    .copy-btn {
+      background: var(--primary); color: #0f172a; border: none;
+      padding: 6px 12px; border-radius: 8px; font-weight: 700;
+      font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .copy-btn.copied { background: var(--success); color: #fff; }
+    .note {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a; font-size: 13px; padding: 12px 14px;
+      border-radius: 12px; margin-top: 16px; line-height: 1.6; text-align: center;
+    }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-circle">خبرة</div>
+      <h1>خبرة | KHEBRA</h1>
+      <p class="subtitle">جميع روابط التواصل وحسابات الدفع المعتمدة</p>
+    </div>
+
+    <div class="section-title">🔗 روابط التواصل والموقع</div>
+
+    <!-- استبدل 201XXXXXXXXX برقم الواتساب بالصيغة الدولية بدون + -->
+    <a class="link-btn" href="https://wa.me/201XXXXXXXXX" target="_blank">
+      <span>💬 تواصل معنا عبر واتساب</span>
+      <span>←</span>
+    </a>
+
+    <!-- استبدل الرابط برابط صفحة فيسبوك -->
+    <a class="link-btn" href="https://www.facebook.com/[رابط-صفحة-فيسبوك]" target="_blank">
+      <span>📘 صفحتنا على فيسبوك</span>
+      <span>←</span>
+    </a>
+
+    <!-- استبدل الرابط برابط خرائط جوجل للمحل في فوه -->
+    <a class="link-btn" href="https://maps.google.com/?q=[رابط-موقع-المحل-فوه]" target="_blank">
+      <span>📍 موقع المحل على الخريطة (فوه)</span>
+      <span>←</span>
+    </a>
+
+    <div class="section-title">💳 حسابات الدفع والتحويل</div>
+
+    <!-- محفظة فودافون كاش / محافظ إلكترونية -->
+    <div class="pay-card">
+      <div class="pay-top">
+        <span class="pay-name">📱 فودافون كاش / محفظة إلكترونية</span>
+      </div>
+      <div class="pay-holder">اسم المستفيد: <strong>[اكتب اسم المستفيد هنا]</strong></div>
+      <div class="pay-box">
+        <span class="pay-number" id="vodafone">010XXXXXXXX</span>
+        <button class="copy-btn" onclick="copyText('vodafone', this)">نسخ الرقم</button>
+      </div>
+    </div>
+
+    <!-- إنستا باي InstaPay -->
+    <div class="pay-card">
+      <div class="pay-top">
+        <span class="pay-name">⚡ إنستا باي (InstaPay)</span>
+      </div>
+      <div class="pay-holder">اسم المستفيد: <strong>[اكتب اسم المستفيد هنا]</strong></div>
+      <div class="pay-box">
+        <span class="pay-number" id="instapay">username@instapay</span>
+        <button class="copy-btn" onclick="copyText('instapay', this)">نسخ العنوان</button>
+      </div>
+    </div>
+
+    <!-- حساب بنكي -->
+    <div class="pay-card">
+      <div class="pay-top">
+        <span class="pay-name">🏦 تحويل بنكي - [اسم البنك]</span>
+      </div>
+      <div class="pay-holder">اسم المستفيد: <strong>[اكتب اسم المستفيد هنا]</strong></div>
+      <div class="pay-box">
+        <span class="pay-number" id="bank">EGXXXXXXXXXXXXXXXXXXXXXXXXXXX</span>
+        <button class="copy-btn" onclick="copyText('bank', this)">نسخ IBAN</button>
+      </div>
+    </div>
+
+    <div class="note">
+      ⚠️ يرجى مطابقة <strong>اسم المستفيد</strong> قبل إتمام التحويل، وإرسال صورة الإيصال على واتساب لتأكيد العملية.
+    </div>
+
+    <div class="footer">© 2026 خبرة | KHEBRA</div>
+  </div>
+
+  <script>
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'تم النسخ ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
