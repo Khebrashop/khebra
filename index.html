@@ -147,22 +147,16 @@
     .pay-name { font-weight: 800; font-size: 15.5px; color: #ffffff; margin-bottom: 6px; }
     .pay-holder { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.65; }
     .pay-holder strong { color: #e2ede7; }
-    .bank-meta {
+    .bank-branch {
       background: rgba(9, 20, 16, 0.55);
       border: 1px dashed rgba(134, 239, 172, 0.2);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
       font-size: 12.5px;
       color: #c2d4ca;
-      line-height: 1.75;
     }
-    .bank-meta span[dir="ltr"] {
-      font-family: monospace;
-      color: #fcd34d;
-      font-weight: 700;
-      unicode-bidi: isolate;
-    }
+    .bank-branch strong { color: #e2ede7; }
     .field-label {
       font-size: 12px;
       color: var(--muted);
@@ -278,16 +272,28 @@
         اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong><br />
         <span dir="ltr">Moamen Saad Saad hassan zalat</span>
       </div>
-      <div class="bank-meta">
-        <div>الفرع: <strong>فوه — كفر الشيخ</strong></div>
-        <div>كود السويفت (SWIFT): <span dir="ltr">NBEGEGCX465</span></div>
-        <div>كود العميل (CIF Code): <span dir="ltr">15591036</span></div>
+      <div class="bank-branch">
+        الفرع: <strong>فوه — كفر الشيخ</strong>
       </div>
+
+      <div class="field-label">كود السويفت (SWIFT):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="swift-egp">NBEGEGCX465</span>
+        <button class="copy-btn" onclick="copyText('swift-egp', this)">نسخ SWIFT</button>
+      </div>
+
+      <div class="field-label">كود العميل (CIF Code):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="cif-egp">15591036</span>
+        <button class="copy-btn" onclick="copyText('cif-egp', this)">نسخ CIF</button>
+      </div>
+
       <div class="field-label">رقم الحساب (EGP):</div>
       <div class="pay-box">
         <span class="pay-number" id="acc-egp">4653011734846300013</span>
         <button class="copy-btn" onclick="copyText('acc-egp', this)">نسخ الحساب</button>
       </div>
+
       <div class="field-label">آيبان (IBAN):</div>
       <div class="pay-box">
         <span class="pay-number" id="iban-egp">EG740003046530117348463000130</span>
@@ -301,16 +307,28 @@
         اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong><br />
         <span dir="ltr">Moamen Saad Saad hassan zalat</span>
       </div>
-      <div class="bank-meta">
-        <div>الفرع: <strong>فوه — كفر الشيخ</strong></div>
-        <div>كود السويفت (SWIFT): <span dir="ltr">NBEGEGCX465</span></div>
-        <div>كود العميل (CIF Code): <span dir="ltr">15591036</span></div>
+      <div class="bank-branch">
+        الفرع: <strong>فوه — كفر الشيخ</strong>
       </div>
+
+      <div class="field-label">كود السويفت (SWIFT):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="swift-eur">NBEGEGCX465</span>
+        <button class="copy-btn" onclick="copyText('swift-eur', this)">نسخ SWIFT</button>
+      </div>
+
+      <div class="field-label">كود العميل (CIF Code):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="cif-eur">15591036</span>
+        <button class="copy-btn" onclick="copyText('cif-eur', this)">نسخ CIF</button>
+      </div>
+
       <div class="field-label">رقم الحساب (EUR):</div>
       <div class="pay-box">
         <span class="pay-number" id="acc-eur">4655001734846300018</span>
         <button class="copy-btn" onclick="copyText('acc-eur', this)">نسخ الحساب</button>
       </div>
+
       <div class="field-label">آيبان (IBAN):</div>
       <div class="pay-box">
         <span class="pay-number" id="iban-eur">EG080003046550017348463000180</span>
