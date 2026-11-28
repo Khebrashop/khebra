@@ -7,109 +7,239 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #263349;
-      --primary: #d97706;
-      --primary-light: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg-dark: #091410;
+      --bg-grad: radial-gradient(circle at top, #132c22 0%, #091410 70%);
+      --card: rgba(19, 41, 32, 0.88);
+      --card-hover: rgba(26, 56, 44, 0.96);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --leaf: #22c55e;
+      --text: #f3f7f5;
+      --muted: #9eb3a8;
+      --border: rgba(134, 239, 172, 0.16);
       --success: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
-      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      background: var(--bg-grad);
+      background-color: var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 40px;
+      padding: 28px 16px 44px;
     }
-    .container { width: 100%; max-width: 460px; }
-    .header { text-align: center; margin-bottom: 24px; }
-    .logo-circle {
-      width: 84px; height: 84px; margin: 0 auto 12px;
-      border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 800; color: #0f172a;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+    .container { width: 100%; max-width: 470px; }
+    .hero-card {
+      background: linear-gradient(160deg, rgba(22, 49, 38, 0.95), rgba(13, 27, 21, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
-    h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
-    .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 6px; line-height: 1.6; }
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--leaf));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d1b15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--accent);
+    }
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1 { font-size: 25px; font-weight: 800; color: #ffffff; }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: #fcd34d; }
+
     .section-title {
-      font-size: 15px; font-weight: 700; color: var(--primary-light);
-      margin: 22px 0 10px; display: flex; align-items: center; gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fcd34d;
+      margin: 24px 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     .link-btn {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--card); border: 1px solid var(--border);
-      color: var(--text); text-decoration: none;
-      padding: 14px 16px; border-radius: 14px; margin-bottom: 10px;
-      font-weight: 700; font-size: 15px; transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 16px;
+      margin-bottom: 11px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.2s ease;
     }
-    .link-btn:hover { background: var(--card-hover); border-color: var(--primary-light); transform: translateY(-1px); }
+    .link-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .link-left { display: flex; align-items: center; gap: 10px; }
+    .arrow { color: var(--accent); font-weight: 800; }
+
     .pay-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
     }
-    .pay-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .pay-name { font-weight: 700; font-size: 15px; color: #fff; }
-    .pay-holder { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .pay-name { font-weight: 800; font-size: 15.5px; color: #ffffff; margin-bottom: 6px; }
+    .pay-holder { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+    .pay-holder strong { color: #e2ede7; }
     .pay-box {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #0f172a; border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 10px; gap: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #091410;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 10px 12px;
+      border-radius: 12px;
+      gap: 10px;
     }
     .pay-number {
-      font-family: monospace; font-size: 15px; font-weight: 700;
-      color: var(--primary-light); direction: ltr; overflow-x: auto;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fbbf24;
+      direction: ltr;
+      overflow-x: auto;
     }
     .copy-btn {
-      background: var(--primary); color: #0f172a; border: none;
-      padding: 6px 12px; border-radius: 8px; font-weight: 700;
-      font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.2s;
+      background: var(--accent);
+      color: #091410;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
     }
-    .copy-btn.copied { background: var(--success); color: #fff; }
+    .copy-btn.copied { background: var(--success); color: #ffffff; }
+
     .note {
-      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fde68a; font-size: 13px; padding: 12px 14px;
-      border-radius: 12px; margin-top: 16px; line-height: 1.6; text-align: center;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      font-size: 13px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      margin-top: 16px;
+      line-height: 1.7;
+      text-align: center;
     }
-    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 26px; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 26px;
+      line-height: 1.7;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <div class="logo-circle">خبرة</div>
+    <div class="hero-card">
+      <div class="logo-wrap">
+        <div class="logo-inner">
+          <img src="logo.png" alt="شعار خبرة KHEBRA" onerror="this.style.display='none'; this.parentElement.textContent='خبرة';" />
+        </div>
+      </div>
       <h1>خبرة | KHEBRA</h1>
+      <div class="badge">فوه • مستلزمات زراعية</div>
       <p class="subtitle">الاتجار في الأسمدة والمخصبات والمبيدات والبذور الزراعية</p>
+      <div class="quick-actions">
+        <button class="mini-btn" id="sharePageBtn" onclick="sharePage(this)">🔗 نسخ رابط الصفحة</button>
+      </div>
     </div>
 
-    <div class="section-title">🔗 روابط التواصل والموقع</div>
+    <div class="section-title">
+      <span>روابط التواصل والموقع</span>
+    </div>
 
     <a class="link-btn" href="https://wa.me/201011162646" target="_blank" rel="noopener noreferrer">
-      <span>💬 تواصل معنا عبر واتساب</span>
-      <span>←</span>
+      <span class="link-left"><span>💬</span><span>تواصل معنا عبر واتساب</span></span>
+      <span class="arrow">←</span>
     </a>
 
     <a class="link-btn" href="https://www.facebook.com/share/1A3e2d5P2x/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-      <span>📘 صفحتنا على فيسبوك</span>
-      <span>←</span>
+      <span class="link-left"><span>📘</span><span>صفحتنا على فيسبوك</span></span>
+      <span class="arrow">←</span>
     </a>
 
     <a class="link-btn" href="https://maps.app.goo.gl/FFCKwZN3tcAKbg3b6" target="_blank" rel="noopener noreferrer">
-      <span>📍 موقع المحل على الخريطة (فوه)</span>
-      <span>←</span>
+      <span class="link-left"><span>📍</span><span>موقع المحل على الخريطة (فوه)</span></span>
+      <span class="arrow">←</span>
     </a>
 
-    <div class="section-title">💳 حسابات الدفع والتحويل</div>
+    <div class="section-title">
+      <span>حسابات الدفع والتحويل</span>
+    </div>
 
     <div class="pay-card">
-      <div class="pay-top">
-        <span class="pay-name">⚡ إنستا باي (InstaPay)</span>
-      </div>
+      <div class="pay-name">⚡ إنستا باي (InstaPay)</div>
       <div class="pay-holder">اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong></div>
       <div class="pay-box">
         <span class="pay-number" id="instapay">01011162646</span>
@@ -121,7 +251,9 @@
       ⚠️ يرجى مطابقة <strong>اسم المستفيد</strong> قبل إتمام التحويل، وإرسال صورة الإيصال على واتساب لتأكيد العملية.
     </div>
 
-    <div class="footer">© 2026 خبرة | KHEBRA</div>
+    <div class="footer">
+      © 2026 خبرة | KHEBRA — جميع الحقوق محفوظة
+    </div>
   </div>
 
   <script>
@@ -134,6 +266,17 @@
         setTimeout(() => {
           btn.innerText = original;
           btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function sharePage(btn) {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'تم نسخ الرابط ✓';
+        setTimeout(() => {
+          btn.innerText = original;
         }, 2000);
       });
     }
