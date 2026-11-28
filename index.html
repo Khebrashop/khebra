@@ -9,8 +9,8 @@
     :root {
       --bg-dark: #091410;
       --bg-grad: radial-gradient(circle at top, #132c22 0%, #091410 70%);
-      --card: rgba(19, 41, 32, 0.88);
-      --card-hover: rgba(26, 56, 44, 0.96);
+      --card: rgba(19, 41, 32, 0.9);
+      --card-hover: rgba(26, 56, 44, 0.98);
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
       --leaf: #22c55e;
@@ -29,7 +29,7 @@
       justify-content: center;
       padding: 28px 16px 44px;
     }
-    .container { width: 100%; max-width: 470px; }
+    .container { width: 100%; max-width: 480px; }
     .hero-card {
       background: linear-gradient(160deg, rgba(22, 49, 38, 0.95), rgba(13, 27, 21, 0.95));
       border: 1px solid var(--border);
@@ -145,8 +145,30 @@
       margin-bottom: 12px;
     }
     .pay-name { font-weight: 800; font-size: 15.5px; color: #ffffff; margin-bottom: 6px; }
-    .pay-holder { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+    .pay-holder { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.65; }
     .pay-holder strong { color: #e2ede7; }
+    .bank-meta {
+      background: rgba(9, 20, 16, 0.55);
+      border: 1px dashed rgba(134, 239, 172, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #c2d4ca;
+      line-height: 1.75;
+    }
+    .bank-meta span[dir="ltr"] {
+      font-family: monospace;
+      color: #fcd34d;
+      font-weight: 700;
+      unicode-bidi: isolate;
+    }
+    .field-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 5px;
+      font-weight: 700;
+    }
     .pay-box {
       display: flex;
       align-items: center;
@@ -159,7 +181,7 @@
     }
     .pay-number {
       font-family: monospace;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #fbbf24;
       direction: ltr;
@@ -169,10 +191,10 @@
       background: var(--accent);
       color: #091410;
       border: none;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 9px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       white-space: nowrap;
       transition: 0.2s;
@@ -240,10 +262,59 @@
 
     <div class="pay-card">
       <div class="pay-name">⚡ إنستا باي (InstaPay)</div>
-      <div class="pay-holder">اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong></div>
+      <div class="pay-holder">
+        اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong><br />
+        <span dir="ltr">Moamen Saad Saad hassan zalat</span>
+      </div>
       <div class="pay-box">
         <span class="pay-number" id="instapay">01011162646</span>
         <button class="copy-btn" onclick="copyText('instapay', this)">نسخ الرقم</button>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-name">🏦 البنك الأهلي المصري — حساب بالجنيه المصري (EGP)</div>
+      <div class="pay-holder">
+        اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong><br />
+        <span dir="ltr">Moamen Saad Saad hassan zalat</span>
+      </div>
+      <div class="bank-meta">
+        <div>الفرع: <strong>فوه — كفر الشيخ</strong></div>
+        <div>كود السويفت (SWIFT): <span dir="ltr">NBEGEGCX465</span></div>
+        <div>كود العميل (CIF Code): <span dir="ltr">15591036</span></div>
+      </div>
+      <div class="field-label">رقم الحساب (EGP):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="acc-egp">4653011734846300013</span>
+        <button class="copy-btn" onclick="copyText('acc-egp', this)">نسخ الحساب</button>
+      </div>
+      <div class="field-label">آيبان (IBAN):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="iban-egp">EG740003046530117348463000130</span>
+        <button class="copy-btn" onclick="copyText('iban-egp', this)">نسخ IBAN</button>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-name">💶 البنك الأهلي المصري — حساب باليورو (EUR)</div>
+      <div class="pay-holder">
+        اسم المستفيد: <strong>مؤمن سعد سعد حسن زلط</strong><br />
+        <span dir="ltr">Moamen Saad Saad hassan zalat</span>
+      </div>
+      <div class="bank-meta">
+        <div>الفرع: <strong>فوه — كفر الشيخ</strong></div>
+        <div>كود السويفت (SWIFT): <span dir="ltr">NBEGEGCX465</span></div>
+        <div>كود العميل (CIF Code): <span dir="ltr">15591036</span></div>
+      </div>
+      <div class="field-label">رقم الحساب (EUR):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="acc-eur">4655001734846300018</span>
+        <button class="copy-btn" onclick="copyText('acc-eur', this)">نسخ الحساب</button>
+      </div>
+      <div class="field-label">آيبان (IBAN):</div>
+      <div class="pay-box">
+        <span class="pay-number" id="iban-eur">EG080003046550017348463000180</span>
+        <button class="copy-btn" onclick="copyText('iban-eur', this)">نسخ IBAN</button>
       </div>
     </div>
 
